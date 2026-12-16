@@ -2,7 +2,7 @@
   "tandem-sync": {
     "slug": "tandem-sync",
     "repo": "tandem-sync",
-    "defaultLanguage": "zh",
+    "defaultLanguage": "en",
     "zh": {
       "name": "Tandem",
       "kind": "文件同步工具",
