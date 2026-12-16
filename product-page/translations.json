@@ -6,26 +6,26 @@
     "zh": {
       "name": "Tandem",
       "kind": "文件同步工具",
-      "summary": "图形界面、终端控制台与命令行，共用同步能力。",
-      "description": "用 Rust 编写的文件同步工具，由本机后台 Agent 执行扫描、监听与传输，GUI、TUI 和 CLI 负责管理节点与任务。单向同步是当前最稳定的使用方式。",
+      "summary": "在图形界面或终端里，把文件夹稳稳同步起来。",
+      "description": "Tandem 让不同界面的文件同步共用一套后台：本机 Agent 负责扫描、监听和传输，GUI、TUI 与 CLI 用来管理节点和任务。目前单向同步是最稳定的使用方式。",
       "features": [
         "本地目录同步与 Agent 间 QUIC 传输",
         "文件监听、同步日志与节点健康检查",
         "双向同步适合先在测试目录验证"
       ],
-      "commandLabel": "在仓库根目录构建 Agent 和 CLI，并启动桌面开发界面"
+      "commandLabel": "在仓库根目录运行 make gui，构建本机 Agent 与 CLI 并启动桌面端"
     },
     "en": {
       "name": "Tandem",
       "kind": "File synchronization",
-      "summary": "One sync engine, with GUI, TUI, and CLI workflows.",
-      "description": "A Rust file synchronization toolkit. A local background agent scans, watches, and transfers files, while GUI, TUI, and CLI tools manage nodes and tasks. One-way sync is the most stable workflow today.",
+      "summary": "Keep folders in sync, from a window or a terminal.",
+      "description": "Tandem keeps file sync manageable across interfaces: a local background agent scans, watches, and transfers files while GUI, TUI, and CLI tools organize nodes and tasks. One-way sync is currently the most stable workflow.",
       "features": [
         "Local folder sync and agent-to-agent QUIC transfers",
         "File watching, sync logs, and node health checks",
         "Validate two-way sync in test folders before using real data"
       ],
-      "commandLabel": "From the repository root, build the agent and CLI and launch the desktop development UI"
+      "commandLabel": "Run make gui at the repository root to build the local agent and CLI and launch the desktop app"
     },
     "command": "make gui",
     "docs": "https://github.com/fzf54122/tandem-sync/blob/master/README.md",
