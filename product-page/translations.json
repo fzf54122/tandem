@@ -13,7 +13,30 @@
         "文件监听、同步日志与节点健康检查",
         "双向同步适合先在测试目录验证"
       ],
-      "commandLabel": "在仓库根目录运行 make gui，构建本机 Agent 与 CLI 并启动桌面端"
+      "commandLabel": "在仓库根目录运行 make gui，构建本机 Agent 与 CLI 并启动桌面端",
+      "operations": [
+        {
+          "id": "dashboard",
+          "title": "终端同步控制台",
+          "body": "打开 TUI，自动初始化本机状态并在需要时启动本机 Agent。",
+          "code": "tsync dashboard",
+          "note": "选中任务后：s 同步、w 开启监听、x 停止监听、l 切换语言、q 退出。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "nodes",
+          "title": "连接远端 Agent",
+          "body": "在远端运行 Agent，然后在本机登记可访问地址。请使用可信网络。",
+          "code": "tsync agent run\n\n# On the local machine / 在本机\ntsync node add nas 192.168.1.20:38746\ntsync node list",
+          "note": "启用指纹验证时，添加节点需传入 --cert-fingerprint <sha256>。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "watch",
+          "title": "同步并监听变化",
+          "body": "先创建单向任务再同步；将节点与任务 ID 替换为本机列表中的实际值。",
+          "code": "tsync task add documents --source ~/Documents --target-node <node-id> --target-path /backup/Documents\ntsync task list\ntsync sync <task-id>\ntsync watch <task-id> start\ntsync logs --limit 20",
+          "note": "使用 tsync watch <task-id> stop 停止监听。双向同步应先在测试目录验证。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "en": {
       "name": "Tandem",
@@ -25,7 +48,30 @@
         "File watching, sync logs, and node health checks",
         "Validate two-way sync in test folders before using real data"
       ],
-      "commandLabel": "Run make gui at the repository root to build the local agent and CLI and launch the desktop app"
+      "commandLabel": "Run make gui at the repository root to build the local agent and CLI and launch the desktop app",
+      "operations": [
+        {
+          "id": "dashboard",
+          "title": "Control sync from the terminal",
+          "body": "Open the TUI; it initializes local state and starts a local Agent when needed.",
+          "code": "tsync dashboard",
+          "note": "Select a task: s syncs, w starts watching, x stops watching, l switches language, and q exits. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "nodes",
+          "title": "Connect a remote Agent",
+          "body": "Run the Agent on the remote machine, then register its reachable address locally. Use a trusted network.",
+          "code": "tsync agent run\n\n# On the local machine / 在本机\ntsync node add nas 192.168.1.20:38746\ntsync node list",
+          "note": "If fingerprint verification is enabled, supply --cert-fingerprint <sha256> when adding the node. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "watch",
+          "title": "Sync and follow changes",
+          "body": "Create a one-way task before starting synchronization. Replace the node and task IDs with the values from your local lists.",
+          "code": "tsync task add documents --source ~/Documents --target-node <node-id> --target-path /backup/Documents\ntsync task list\ntsync sync <task-id>\ntsync watch <task-id> start\ntsync logs --limit 20",
+          "note": "Stop with tsync watch <task-id> stop. Validate bidirectional workflows in a test directory before using real data. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "command": "make gui",
     "docs": "https://github.com/fzf54122/tandem-sync/blob/master/README.md",
