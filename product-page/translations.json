@@ -1,85 +1,112 @@
 {
-  "tandem-sync": {
-    "slug": "tandem-sync",
-    "repo": "tandem-sync",
+  "tandem": {
+    "slug": "tandem",
+    "repo": "tandem",
     "defaultLanguage": "en",
     "zh": {
       "name": "Tandem",
       "kind": "文件同步工具",
-      "summary": "文件同步，桌面终端皆宜。",
-      "description": "Tandem 让不同界面的文件同步共用一套后台：本机 Agent 负责扫描、监听和传输，GUI、TUI 与 CLI 用来管理节点和任务。目前单向同步是最稳定的使用方式。",
+      "summary": "同步文件，随你掌控。",
+      "description": "在桌面、终端控制台或命令行管理目录同步。Tandem 用同一套后台服务扫描、监听和传输文件，连接本机目录、NAS 与远端设备。",
       "features": [
         "本地目录同步与 Agent 间 QUIC 传输",
         "文件监听、同步日志与节点健康检查",
-        "双向同步适合先在测试目录验证"
+        "单向同步优先；双向同步请先用测试目录验证"
       ],
-      "commandLabel": "在仓库根目录运行 make gui，构建本机 Agent 与 CLI 并启动桌面端",
+      "commandLabel": "从源码启动桌面端或终端控制台",
       "operations": [
         {
           "id": "dashboard",
           "title": "终端同步控制台",
-          "body": "打开 TUI，自动初始化本机状态并在需要时启动本机 Agent。",
+          "body": "在一个界面查看任务、同步状态和最近活动；首次打开时自动初始化并按需启动本机后台服务。",
           "code": "tsync dashboard",
-          "note": "选中任务后：s 同步、w 开启监听、x 停止监听、l 切换语言、q 退出。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "选中任务后：s 同步、w 开启监听、x 停止监听、l 切换语言、q 退出。"
         },
         {
           "id": "nodes",
           "title": "连接远端 Agent",
-          "body": "在远端运行 Agent，然后在本机登记可访问地址。请使用可信网络。",
-          "code": "tsync agent run\n\n# On the local machine / 在本机\ntsync node add nas 192.168.1.20:38746\ntsync node list",
-          "note": "启用指纹验证时，添加节点需传入 --cert-fingerprint <sha256>。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "body": "先在远端启动后台服务，再在本机登记其传输地址。本机后台服务也需保持运行。",
+          "code": "# 在远端运行\ntsync agent run\n\n# 在本机另一终端运行\ntsync node add nas 192.168.1.20:38746\ntsync node list",
+          "note": "将示例地址换成远端地址。请使用可信网络，并通过 --cert-fingerprint <sha256> 配置远端证书指纹。"
         },
         {
           "id": "watch",
           "title": "同步并监听变化",
-          "body": "先创建单向任务再同步；将节点与任务 ID 替换为本机列表中的实际值。",
+          "body": "创建目录到远端的单向任务，手动同步后开启变化监听。先将节点和任务 ID 替换为列表中的实际值。",
           "code": "tsync task add documents --source ~/Documents --target-node <node-id> --target-path /backup/Documents\ntsync task list\ntsync sync <task-id>\ntsync watch <task-id> start\ntsync logs --limit 20",
-          "note": "使用 tsync watch <task-id> stop 停止监听。双向同步应先在测试目录验证。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "源目录中的删除也会同步到目标。使用 tsync watch <task-id> stop 停止监听；运行期间本机和远端后台服务需保持在线。"
         }
       ]
     },
     "en": {
       "name": "Tandem",
       "kind": "File synchronization",
-      "summary": "Folder sync, your way.",
-      "description": "Tandem keeps file sync manageable across interfaces: a local background agent scans, watches, and transfers files while GUI, TUI, and CLI tools organize nodes and tasks. One-way sync is currently the most stable workflow.",
+      "summary": "Your folders. In sync.",
+      "description": "Manage folder sync from a desktop app, terminal dashboard, or command line. One background service scans, watches, and transfers files between local folders, a NAS, and remote machines.",
       "features": [
         "Local folder sync and agent-to-agent QUIC transfers",
         "File watching, sync logs, and node health checks",
-        "Validate two-way sync in test folders before using real data"
+        "One-way sync first; try two-way sync in test folders"
       ],
-      "commandLabel": "Run make gui at the repository root to build the local agent and CLI and launch the desktop app",
+      "commandLabel": "Launch the desktop app or terminal dashboard from source",
       "operations": [
         {
           "id": "dashboard",
           "title": "Control sync from the terminal",
-          "body": "Open the TUI; it initializes local state and starts a local Agent when needed.",
+          "body": "See tasks, sync status, and recent activity in one view. The dashboard initializes local state and starts its background service when needed.",
           "code": "tsync dashboard",
-          "note": "Select a task: s syncs, w starts watching, x stops watching, l switches language, and q exits. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Select a task: s syncs, w starts watching, x stops watching, l switches language, and q exits."
         },
         {
           "id": "nodes",
           "title": "Connect a remote Agent",
-          "body": "Run the Agent on the remote machine, then register its reachable address locally. Use a trusted network.",
-          "code": "tsync agent run\n\n# On the local machine / 在本机\ntsync node add nas 192.168.1.20:38746\ntsync node list",
-          "note": "If fingerprint verification is enabled, supply --cert-fingerprint <sha256> when adding the node. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "body": "Start the remote service, then register its transfer address on your local machine. Keep the local service running too.",
+          "code": "# On the remote machine\ntsync agent run\n\n# In another terminal on the local machine\ntsync node add nas 192.168.1.20:38746\ntsync node list",
+          "note": "Replace the sample address with your remote address. Use a trusted network and set the remote certificate fingerprint with --cert-fingerprint <sha256>."
         },
         {
           "id": "watch",
           "title": "Sync and follow changes",
-          "body": "Create a one-way task before starting synchronization. Replace the node and task IDs with the values from your local lists.",
+          "body": "Create a one-way folder task, sync it once, then watch for changes. Replace the node and task IDs with values from your lists first.",
           "code": "tsync task add documents --source ~/Documents --target-node <node-id> --target-path /backup/Documents\ntsync task list\ntsync sync <task-id>\ntsync watch <task-id> start\ntsync logs --limit 20",
-          "note": "Stop with tsync watch <task-id> stop. Validate bidirectional workflows in a test directory before using real data. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Deletions in the source also sync to the target. Stop watching with tsync watch <task-id> stop; keep both local and remote services online while syncing."
         }
       ]
     },
-    "command": "make gui",
-    "docs": "https://github.com/fzf54122/tandem-sync/blob/master/README.md",
-    "release": "https://github.com/fzf54122/tandem-sync/releases/tag/v0.1.2",
+    "command": "git clone https://github.com/fzf54122/tandem.git\ncd tandem\nmake dashboard",
+    "setupMethods": [
+      {
+        "id": "terminal-source",
+        "label": {
+          "zh": "终端控制台",
+          "en": "Terminal dashboard"
+        },
+        "code": "git clone https://github.com/fzf54122/tandem.git\ncd tandem\nmake dashboard",
+        "hint": {
+          "zh": "需要 Rust、Cargo 和 make。此命令从源码构建并打开控制台，不需要桌面构建依赖。后续命令示例假定 tsync 已加入 PATH。",
+          "en": "Requires Rust, Cargo, and make. Builds and opens the dashboard without desktop build dependencies. The operation examples assume tsync is on your PATH."
+        }
+      },
+      {
+        "id": "desktop-source",
+        "label": {
+          "zh": "Linux x64 桌面端",
+          "en": "Linux x64 desktop"
+        },
+        "code": "git clone https://github.com/fzf54122/tandem.git\ncd tandem\nnpm --prefix crates/turbosync-gui ci\ncargo build -p turbosync-agent -p turbosync-cli\nmkdir -p crates/turbosync-gui/src-tauri/binaries\ncp target/debug/tsync crates/turbosync-gui/src-tauri/binaries/tsync-x86_64-unknown-linux-gnu\ncp target/debug/turbosync-agent crates/turbosync-gui/src-tauri/binaries/turbosync-agent-x86_64-unknown-linux-gnu\nmake gui",
+        "hint": {
+          "zh": "需要 Rust、make、Node.js 20 与图形桌面。先安装仓库 CI 列出的 Linux 桌面构建依赖：libwebkit2gtk-4.0-dev、libappindicator3-dev、librsvg2-dev、patchelf。命令按 CI 流程准备配套二进制后启动桌面端，仅适用于 Linux x64。",
+          "en": "Requires Rust, make, Node.js 20, and a graphical desktop. First install the Linux desktop build dependencies listed in CI: libwebkit2gtk-4.0-dev, libappindicator3-dev, librsvg2-dev, and patchelf. Stages companion binaries as CI does, then launches the app. Linux x64 only."
+        }
+      }
+    ],
+    "docs": "https://github.com/fzf54122/tandem/blob/master/README.md",
+    "release": "https://github.com/fzf54122/tandem/releases/tag/v0.1.2",
     "preserve": [
       "tsync",
       "tsync-gui",
       "turbosync-agent"
-    ]
+    ],
+    "license": "https://github.com/fzf54122/tandem/blob/master/LICENSE"
   }
 }
