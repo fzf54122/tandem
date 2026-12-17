@@ -9,7 +9,7 @@ import './App.css'
 hljs.registerLanguage('bash', bash)
 hljs.registerLanguage('rust', rust)
 
-const REPO_URL = 'https://github.com/fzf54122/tandem-sync'
+const REPO_URL = 'https://github.com/fzf54122/tandem'
 
 function getSystemTheme() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'

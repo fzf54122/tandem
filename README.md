@@ -1,17 +1,14 @@
-# 飞梭同步
+<p align="center">
+  <img src="crates/turbosync-gui/src-tauri/icons/128x128.png" width="96" height="96" alt="飞梭同步图标">
+</p>
 
-<div align="center">
+# 🔄 Tandem · 飞梭同步
 
-**一个用 Rust 编写的跨平台文件同步工具，适合开发目录、NAS、服务器和 Homelab 场景。**
+**从开发机到 NAS，每次同步都有记录。**
 
-[![Rust](https://img.shields.io/badge/Rust-Stable-orange.svg)](https://www.rust-lang.org/)
-[![Tokio](https://img.shields.io/badge/Runtime-Tokio-blue.svg)](https://tokio.rs/)
-[![SQLite](https://img.shields.io/badge/Database-SQLite-green.svg)](https://www.sqlite.org/)
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+飞梭同步（TurboSync）是用 Rust 编写的跨平台文件同步工具。选好源目录和目标节点后，可以手动同步，也可以开启文件监听。在桌面或终端控制台里，你能看到节点是否在线、传了多少数据、哪些任务失败了。
 
-[快速开始](#快速开始) | [核心能力](#核心能力) | [桌面端](#桌面端) | [命令行](#命令行) | [开发与发布](#开发与发布)
-
-</div>
+[产品页](https://fzf54122.github.io/tandem/) · [快速开始](#快速开始) · [命令行](#命令行) · [当前边界](#当前边界) · [作品集](https://fzf54122.github.io/)
 
 ## 项目定位
 
